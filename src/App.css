@@ -29,6 +29,7 @@
     font-size: 7px;
     /* bottom: -10px; */
   }
+
   .nc3g56z {
     font-size: 0.8rem;
   }
@@ -80,20 +81,75 @@
   filter: grayscale(50%);
 }
 
+.disabled-pitch {
+  display: none;
+}
+
+.selected-player-out {
+
+  position: absolute;
+  inset: 0;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  z-index: 20;
+  pointer-events: none;
+
+}
+
+/* @keyframes pulsePlayer {
+  0% {
+    opacity: 0.75;
+  }
+
+  50% {
+    opacity: 1;
+  }
+
+  100% {
+    opacity: 0.75;
+  }
+} */
+
+@keyframes pulsePlayer {
+  0% {
+    box-shadow: 0 4px 30px rgba(255, 204, 51, 1);
+  }
+
+  50% {
+    box-shadow: 0 4px 10px rgba(255, 204, 51, 1);
+  }
+
+  100% {
+    box-shadow: 0 4px 30px rgba(255, 204, 51, 1);
+  }
+}
 
 
+@keyframes pulseButton {
+  0% {
+    opacity: 0.7;
+  }
 
+  50% {
+    opacity: 1;
+  }
 
-.floating-cancel-button {
+  100% {
+    opacity: 0.7;
+  }
+}
+
+/* .floating-cancel-button {
   position: fixed;
-  bottom: 25%;
+  top: 10%;
   left: 50%;
   transform: translateX(-50%) translateY(20px);
   opacity: 0;
   z-index: 1050;
   transition: all 0.4s ease;
   pointer-events: none;
-  /* prevents invisible button clicks */
+  animation: pulseButton 2s ease-in-out infinite;
 }
 
 .floating-cancel-button.show {
@@ -104,11 +160,95 @@
 
 .floating-cancel-button button {
   box-shadow: 0 4px 12px rgba(0, 0, 0, 0.3);
-  border-radius: 50px;
-  padding: 10px 24px;
+  width: 75px;
+  height: 75px;
+  border-radius: 50%;
   font-weight: 500;
-  font-size: 1rem;
+  font-size: 2rem;
+  padding: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: black
+} */
+
+
+.floating-cancel-button {
+  position: fixed;
+  bottom: 5%;           /* place near bottom */
+  left: 50%;
+  transform: translateX(-50%) translateY(20px);
+  opacity: 0;
+  z-index: 1050;
+  transition: all 0.4s ease, transform 0.2s ease;
+  pointer-events: none;
+  animation: pulseButton 2s ease-in-out infinite;
 }
+
+.floating-cancel-button.show {
+  transform: translateX(-50%) translateY(0);
+  opacity: 1;
+  pointer-events: all;
+}
+
+.floating-cancel-button button {
+  width: 70px;
+  height: 70px;
+  border-radius: 50%;
+  border: none;
+  font-size: 2rem;
+  font-weight: bold;
+  color: #fff;
+  background: linear-gradient(135deg, #ff416c, #ff4b2b);
+  box-shadow: 0 6px 20px rgba(255, 75, 43, 0.4);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  transition: transform 0.2s ease, box-shadow 0.2s ease, background 0.3s ease;
+}
+
+.floating-cancel-button button:hover {
+  transform: scale(1.1);
+  box-shadow: 0 10px 25px rgba(255, 75, 43, 0.6);
+  background: linear-gradient(135deg, #ff4b2b, #ff416c);
+}
+
+@keyframes pulseButton {
+  0%, 100% {
+    transform: translateX(-50%) translateY(0) scale(1);
+  }
+  50% {
+    transform: translateX(-50%) translateY(0) scale(1.05);
+  }
+}
+
+/* Responsive Scaling */
+@media (max-width: 768px) {
+  .floating-cancel-button button {
+    width: 60px;
+    height: 60px;
+    font-size: 1.6rem;
+    box-shadow: 0 4px 12px rgba(255, 75, 43, 0.4);
+  }
+
+  .floating-cancel-button {
+    bottom: 6%;
+  }
+}
+
+@media (max-width: 480px) {
+  .floating-cancel-button button {
+    width: 50px;
+    height: 50px;
+    font-size: 1.3rem;
+  }
+
+  .floating-cancel-button {
+    bottom: 7%;
+  }
+}
+
 
 
 .alertWrapper {
@@ -139,15 +279,20 @@
   color: white;
 }
 
+.sub-card-selected {
+  animation: pulsePlayer 1.5s ease-in-out infinite;
+  box-shadow: 0 4px 30px rgba(255, 204, 51, 1);
 
+}
 
 .sub-card {
+
   border: none;
   border-radius: 0.75rem;
   overflow: hidden;
   background-color: #fff;
   transition: all 0.25s ease;
-  box-shadow: 0 2px 6px rgba(0, 0, 0, 0.08);
+  /* box-shadow: 0 2px 6px rgba(0, 0, 0, 0.08); */
   height: 100%;
 }
 
@@ -196,22 +341,24 @@
 
 /* tabs.css */
 .custom-tabs .nav-link {
-    color: #495057; /* default text color */
-    font-weight: 600;
-    font-size: 1rem;
-    padding: 0.75rem 1.5rem;
-    border-radius: 1rem 1rem 0 0;
-    transition: all 0.3s ease;
+  color: #495057;
+  /* default text color */
+  font-weight: 600;
+  font-size: 1rem;
+  padding: 0.75rem 1.5rem;
+  border-radius: 1rem 1rem 0 0;
+  transition: all 0.3s ease;
 }
 
 .custom-tabs .nav-link:hover {
-    background-color: #f8f9fa;
-    color: #0d6efd; /* bootstrap primary */
-    transform: translateY(-2px);
+  background-color: #f8f9fa;
+  color: #0d6efd;
+  /* bootstrap primary */
+  transform: translateY(-2px);
 }
 
 .custom-tabs .nav-link.active {
-    background-color: #0d6efd;
-    color: #fff;
-    box-shadow: 0 4px 10px rgba(0,0,0,0.15);
+  background-color: #0d6efd;
+  color: #fff;
+  box-shadow: 0 4px 10px rgba(0, 0, 0, 0.15);
 }

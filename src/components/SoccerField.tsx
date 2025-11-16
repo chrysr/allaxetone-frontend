@@ -183,7 +183,7 @@ function SoccerField({ baseURL }: { baseURL?: string; }) {
                         player: playerInfo!,
                         votes: item.votesForPlayer
                     }
-                }).filter((item: PlayerVote) => item !== null).sort((a:PlayerVote, b:PlayerVote) => b!.votes - a!.votes);
+                }).filter((item: PlayerVote) => item !== null).sort((a: PlayerVote, b: PlayerVote) => b!.votes - a!.votes);
                 const mostRequestedPlayersIn: Array<PlayerVote> = result.mostRequestedPlayersIn.map((item: any) => {
                     const playerInfo = allPlayers.find(p => p.id === item.playerInId);
                     if (!playerInfo) {
@@ -193,7 +193,7 @@ function SoccerField({ baseURL }: { baseURL?: string; }) {
                         player: playerInfo!,
                         votes: item.votesForPlayer
                     }
-                }).filter((item: PlayerVote) => item !== null).sort((a:PlayerVote, b:PlayerVote) => b!.votes - a!.votes);
+                }).filter((item: PlayerVote) => item !== null).sort((a: PlayerVote, b: PlayerVote) => b!.votes - a!.votes);
                 const mostRequestedSubstitutions: Array<SubstitutionVote> = result.mostRequestedSubs.map((item: any) => {
                     const playerOutInfo = allPlayers.find(p => p.id === item.playerOutId);
                     const playerInInfo = allPlayers.find(p => p.id === item.playerInId);
@@ -207,7 +207,7 @@ function SoccerField({ baseURL }: { baseURL?: string; }) {
                         },
                         votes: item.votesForSubstitution
                     }
-                }).filter((item: SubstitutionVote) => item !== null).sort((a:SubstitutionVote, b:SubstitutionVote) => b!.votes - a!.votes);
+                }).filter((item: SubstitutionVote) => item !== null).sort((a: SubstitutionVote, b: SubstitutionVote) => b!.votes - a!.votes);
                 setStatsData({
                     mostRequestedPlayersOut,
                     mostRequestedPlayersIn,
@@ -503,7 +503,7 @@ function SoccerField({ baseURL }: { baseURL?: string; }) {
             {(activeSubInNumber !== null || activeSubOutNumber !== null) && (
                 <div className="floating-cancel-button show">
                     <Button variant="danger" onClick={cancelSub}>
-                        Cancel Substitution
+                        ✕
                     </Button>
                 </div>
             )}
@@ -515,18 +515,60 @@ function SoccerField({ baseURL }: { baseURL?: string; }) {
                 ]} />
             </Row>
             <Row className="justify-content-center">
-                <Col className={`${activeSubOutNumber !== null ? "disabled-card" : ""}`}>
-                    <div >
+                <Col
+                    style={{ position: "relative" }}
+                >
+                    {/* Original Component (still visible under overlay) */}
+                    <div className={activeSubOutNumber !== null ? "disabled-card" : ""}
+                    >
                         <SoccerLineUp
                             size="responsive"
                             color="#327D61"
                             pattern="squares"
                             homeTeam={mappedTeam!}
-                        // awayTeam={awayTeam}
                         />
                     </div>
+
+                    {/* Overlay Bootstrap Card */}
+                    {activeSubOutNumber !== null && (
+                        <div className="selected-player-out ">
+                            <Card
+                                className="sub-card active d-flex flex-column sub-card-selected"
+                            >
+                                <div className="image-wrapper">
+                                    <Card.Img
+                                        variant="top"
+                                        src={startingXIRef.current.find((player) => player.number === activeSubOutNumber)?.photo}
+                                        alt={startingXIRef.current.find((player) => player.number === activeSubOutNumber)?.name}
+                                    />
+                                </div>
+                                <Card.Body className="text-center p-2 mt-auto">
+                                    <Card.Title className="fw-semibold mb-1 fs-6">
+                                        {startingXIRef.current.find((player) => player.number === activeSubOutNumber)?.name}
+                                    </Card.Title>
+                                    <Card.Text className="text-muted small">
+                                        #{startingXIRef.current.find((player) => player.number === activeSubOutNumber)?.number}
+                                    </Card.Text>
+                                </Card.Body>
+                            </Card>
+                        </div>
+                    )}
+
+                    {/* Semi-transparent backdrop for dimming */}
+                    {activeSubOutNumber !== null && (
+                        <div
+                            style={{
+                                position: "absolute",
+                                inset: 0,
+                                background: "rgba(0,0,0,0.4)",  // dimming effect
+                                zIndex: 10,
+                                pointerEvents: "none", // allow clicks to pass through to the card overlay
+                            }}
+                        />
+                    )}
                 </Col>
             </Row>
+
             <div style={{ flex: 1, overflowY: 'auto', overflowX: 'hidden', paddingTop: '1rem' }}>
                 <Tabs
                     id="justify-tab-match"
@@ -540,6 +582,7 @@ function SoccerField({ baseURL }: { baseURL?: string; }) {
                                 //     (pair) => pair.playerOut.number === substitute.number
                                 // );
                                 // const countPlayersOut = playerInOut.length;
+                                const currentSelected = activeSubInNumber === substitute.number;
                                 const isDisabled = (activeSubInNumber !== null && activeSubInNumber !== substitute.number) ||
                                     substitute.isAlreadyUsed || userSubstitutions.length === 5;
 
@@ -547,7 +590,7 @@ function SoccerField({ baseURL }: { baseURL?: string; }) {
                                     <Col xs={4} sm={4} md={3} lg={2} key={substitute.id}>
                                         <Card
                                             onClick={() => !isDisabled && subIn(substitute)}
-                                            className={`sub-card ${isDisabled ? "disabled" : "active"} h-100 d-flex flex-column`}
+                                            className={`sub-card ${isDisabled ? "disabled" : currentSelected ? "active sub-card-selected" : "active"} h-100 d-flex flex-column`}
                                         >
                                             <div className="image-wrapper">
                                                 <Card.Img
