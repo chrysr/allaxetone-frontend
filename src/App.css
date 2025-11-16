@@ -1,0 +1,217 @@
+.n1nj9eua {
+  font-size: 18px;
+  bottom: -1.7em;
+}
+
+.c1ae8d3x {
+  padding-top: 7%;
+  width: 7%;
+}
+
+.nc3g56z {
+  font-size: 3rem;
+}
+
+
+@media (max-width: 768px) {
+  .n1nj9eua {
+    font-size: 10px;
+    /* bottom: -1.7em; */
+  }
+
+  .nc3g56z {
+    font-size: 1rem;
+  }
+}
+
+@media (max-width: 480px) {
+  .n1nj9eua {
+    font-size: 7px;
+    /* bottom: -10px; */
+  }
+  .nc3g56z {
+    font-size: 0.8rem;
+  }
+}
+
+
+
+
+/* .n1nj9eua {
+  font-size: clamp(8px, 1.2vw, 14px);
+} */
+/* .leagueListingItem {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  ;
+} */
+
+/* .leagueListingItem img {
+  width: 20px;
+  height: 20px;
+  object-fit: contain;
+} */
+
+/* Custom highlight for dark theme */
+.hover-highlight {
+  transition: background-color 0.2s ease, color 0.2s ease;
+  cursor: pointer;
+  /* optional, gives a hover-friendly cue */
+}
+
+.hover-highlight:hover {
+  background-color: rgba(255, 255, 255, 0.05);
+  /* very subtle light overlay */
+  /* Alternative: use a dark gray highlight */
+  /* background-color: rgba(255, 255, 255, 0.08); */
+  /* Or a muted accent color: */
+  /* background-color: rgba(100, 149, 237, 0.2); */
+  /* soft cornflower blue */
+  color: inherit;
+  /* keep text color unchanged */
+  border-radius: 0.25rem;
+}
+
+.disabled-card {
+  opacity: 0.5;
+  pointer-events: none;
+  filter: grayscale(50%);
+}
+
+
+
+
+
+.floating-cancel-button {
+  position: fixed;
+  bottom: 25%;
+  left: 50%;
+  transform: translateX(-50%) translateY(20px);
+  opacity: 0;
+  z-index: 1050;
+  transition: all 0.4s ease;
+  pointer-events: none;
+  /* prevents invisible button clicks */
+}
+
+.floating-cancel-button.show {
+  transform: translateX(-50%) translateY(0);
+  opacity: 1;
+  pointer-events: all;
+}
+
+.floating-cancel-button button {
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.3);
+  border-radius: 50px;
+  padding: 10px 24px;
+  font-weight: 500;
+  font-size: 1rem;
+}
+
+
+.alertWrapper {
+  position: fixed;
+  top: 20px;
+  right: 20px;
+  z-index: 9999;
+  min-width: 250px;
+}
+
+
+.loading-overlay {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100vw;
+  height: 100vh;
+  background-color: rgba(0, 0, 0, 0.5);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  z-index: 9999;
+}
+
+.loadingSpinner {
+  width: 100px;
+  height: 100px;
+  color: white;
+}
+
+
+
+.sub-card {
+  border: none;
+  border-radius: 0.75rem;
+  overflow: hidden;
+  background-color: #fff;
+  transition: all 0.25s ease;
+  box-shadow: 0 2px 6px rgba(0, 0, 0, 0.08);
+  height: 100%;
+}
+
+.sub-card.active {
+  cursor: pointer;
+}
+
+.sub-card.active:hover {
+  transform: translateY(-25px);
+  box-shadow: 0 6px 14px rgba(0, 0, 0, 0.15);
+}
+
+.sub-card.disabled {
+  opacity: 0.55;
+  filter: grayscale(80%);
+  pointer-events: none;
+}
+
+.image-wrapper {
+  width: 100%;
+  aspect-ratio: 1 / 1;
+  overflow: hidden;
+  background-color: #f8f9fa;
+}
+
+.image-wrapper img {
+  object-fit: cover;
+  width: 100%;
+  height: 100%;
+}
+
+.card-title {
+  font-size: 0.9rem;
+}
+
+.card-text {
+  font-size: 0.8rem;
+}
+
+
+.text-decoration-none {
+  text-decoration: none !important;
+}
+
+
+
+/* tabs.css */
+.custom-tabs .nav-link {
+    color: #495057; /* default text color */
+    font-weight: 600;
+    font-size: 1rem;
+    padding: 0.75rem 1.5rem;
+    border-radius: 1rem 1rem 0 0;
+    transition: all 0.3s ease;
+}
+
+.custom-tabs .nav-link:hover {
+    background-color: #f8f9fa;
+    color: #0d6efd; /* bootstrap primary */
+    transform: translateY(-2px);
+}
+
+.custom-tabs .nav-link.active {
+    background-color: #0d6efd;
+    color: #fff;
+    box-shadow: 0 4px 10px rgba(0,0,0,0.15);
+}
