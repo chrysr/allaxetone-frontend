@@ -45,13 +45,13 @@ function FixtureListing({ baseURL }: { baseURL?: string; }) {
         setActiveKey(newActiveKey);
 
         if (newActiveKey !== null) {
-            console.log(`Expanded item: ${newActiveKey}`);
+            // console.log(`Expanded item: ${newActiveKey}`);
             setExpandedFixtureId(String(newActiveKey));
             const fixture = fixturesData.find(f => String(f.id) === String(newActiveKey));
-            console.log(fixture);
+            // console.log(fixture);
 
         } else {
-            console.log('All items collapsed');
+            // console.log('All items collapsed');
         }
 
 
@@ -70,7 +70,7 @@ function FixtureListing({ baseURL }: { baseURL?: string; }) {
                     fixtures.json(),
                 ]);
 
-                console.log(fixturesData);
+                // console.log(fixturesData);
                 setFixturesData(fixturesData);
 
             } catch (error) {

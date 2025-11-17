@@ -258,24 +258,50 @@ function SoccerField({ baseURL }: { baseURL?: string; }) {
         // console.log("Substitutes:", substitutes);
         // console.log("Team Data:", teamData);
         // console.log("Players Data:", playersData);
+        // startingXIRef.current.filter((p: any) => p.grid.split(':')[0] == 5).length > 0;
+        const uniquePositions = new Set<string>();
+        startingXIRef.current.map(p => {
+            if (!uniquePositions.has(p.grid.split(':')[0])) {
+                uniquePositions.add(p.grid.split(':')[0]);
+            }
+        })
+        const count = uniquePositions.size;
+        console.log("Mapping to formation with count:", count);
 
-        const mappedTeam: Team = {
-            squad: {
-                gk: startingXIRef.current.filter((p: any) => p.grid.split(':')[0] == 1).map((p: any) => ({ number: p.number, name: p.name, offset: { x: -25, y: 0 }, onClick: () => subOut(p) }))[0],
-                df: startingXIRef.current.filter((p: any) => p.grid.split(':')[0] == 2).sort((a: any, b: any) => b.grid.split(':')[1] - a.grid.split(':')[1]).map((p: any) => ({ number: p.number, name: p.name, offset: { x: -25, y: 0 }, onClick: () => subOut(p) })),
-                cm: startingXIRef.current.filter((p: any) => p.grid.split(':')[0] == 3).sort((a: any, b: any) => b.grid.split(':')[1] - a.grid.split(':')[1]).map((p: any) => ({ number: p.number, name: p.name, offset: { x: 10, y: 0 }, onClick: () => subOut(p) })),
-                fw: startingXIRef.current.filter((p: any) => p.grid.split(':')[0] == 4).sort((a: any, b: any) => b.grid.split(':')[1] - a.grid.split(':')[1]).map((p: any) => ({ number: p.number, name: p.name, offset: { x: 50, y: 0 }, onClick: () => subOut(p) })),
-            },
-            style: {
-                color: teamDataRef.current.colors[0],
-                borderColor: teamDataRef.current.colors[1],
-                numberColor: teamDataRef.current.colors[1],
-                nameBackgroundColor: '#ffffff',
-                nameColor: '#000000',
-
-            },
-        };
-
+        const style = {
+            color: teamDataRef.current.colors[0],
+            borderColor: teamDataRef.current.colors[1],
+            numberColor: teamDataRef.current.colors[1],
+            nameBackgroundColor: '#ffffff',
+            nameColor: '#000000',
+        }
+        let mappedTeam: Team;
+        if (count == 4) {
+            mappedTeam = {
+                squad: {
+                    gk: startingXIRef.current.filter((p: any) => p.grid.split(':')[0] == 1).map((p: any) => ({ number: p.number, name: p.name, offset: { x: -25, y: 0 }, onClick: () => subOut(p) }))[0],
+                    df: startingXIRef.current.filter((p: any) => p.grid.split(':')[0] == 2).sort((a: any, b: any) => b.grid.split(':')[1] - a.grid.split(':')[1]).map((p: any) => ({ number: p.number, name: p.name, offset: { x: -25, y: 0 }, onClick: () => subOut(p) })),
+                    cm: startingXIRef.current.filter((p: any) => p.grid.split(':')[0] == 3).sort((a: any, b: any) => b.grid.split(':')[1] - a.grid.split(':')[1]).map((p: any) => ({ number: p.number, name: p.name, offset: { x: 10, y: 0 }, onClick: () => subOut(p) })),
+                    fw: startingXIRef.current.filter((p: any) => p.grid.split(':')[0] == 4).sort((a: any, b: any) => b.grid.split(':')[1] - a.grid.split(':')[1]).map((p: any) => ({ number: p.number, name: p.name, offset: { x: 50, y: 0 }, onClick: () => subOut(p) })),
+                },
+                style: style
+            };
+        }
+        else if (count == 5) {
+            mappedTeam = {
+                squad: {
+                    gk: startingXIRef.current.filter((p: any) => p.grid.split(':')[0] == 1).map((p: any) => ({ number: p.number, name: p.name, offset: { x: -25, y: 0 }, onClick: () => subOut(p) }))[0],
+                    df: startingXIRef.current.filter((p: any) => p.grid.split(':')[0] == 2).sort((a: any, b: any) => b.grid.split(':')[1] - a.grid.split(':')[1]).map((p: any) => ({ number: p.number, name: p.name, offset: { x: -25, y: 0 }, onClick: () => subOut(p) })),
+                    cm: startingXIRef.current.filter((p: any) => p.grid.split(':')[0] == 3).sort((a: any, b: any) => b.grid.split(':')[1] - a.grid.split(':')[1]).map((p: any) => ({ number: p.number, name: p.name, offset: { x: 10, y: 0 }, onClick: () => subOut(p) })),
+                    cam: startingXIRef.current.filter((p: any) => p.grid.split(':')[0] == 4).sort((a: any, b: any) => b.grid.split(':')[1] - a.grid.split(':')[1]).map((p: any) => ({ number: p.number, name: p.name, offset: { x: 50, y: 0 }, onClick: () => subOut(p) })),
+                    fw: startingXIRef.current.filter((p: any) => p.grid.split(':')[0] == 5).sort((a: any, b: any) => b.grid.split(':')[1] - a.grid.split(':')[1]).map((p: any) => ({ number: p.number, name: p.name, offset: { x: 70, y: 0 }, onClick: () => subOut(p) })),
+                },
+                style: style
+            }
+        }
+        else {
+            mappedTeam = {} as Team;
+        }                    
         setHomeTeam(mappedTeam);
     }
 

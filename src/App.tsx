@@ -1,7 +1,7 @@
 import SoccerField from "./components/SoccerField";
 import "./App.css";
 import "./styles/ModernTabs.css";
-import { BrowserRouter, Routes, Link, Route } from "react-router-dom";
+import { BrowserRouter, Routes, Link, Route, Navigate } from "react-router-dom";
 import LeagueListing from "./screens/LeagueListing";
 import { Button } from "react-bootstrap";
 import FixtureListing from "./screens/FixturesListing";
@@ -14,7 +14,8 @@ function App() {
   const props = {
     // fixtureId: 1073555,
     // baseURL: "http://192.168.1.38:8000/api",
-    baseURL: "http://allaxetone.nas.lo/api",
+    // baseURL: "http://allaxetone.nas.lo/api",
+    baseURL: "https://allaxetone.com/api",
     // baseURL: "http://localhost:8000/api",
     // teamId: 575
   }
@@ -31,7 +32,7 @@ function App() {
       </nav> */}
       <Navbar expand="lg" className="bg-body-tertiary" data-bs-theme="dark">
         <Container>
-          <Navbar.Brand href="#home">Allaxetone</Navbar.Brand>
+          <Navbar.Brand href="/leagues">Allaxetone</Navbar.Brand>
           <Navbar.Toggle aria-controls="basic-navbar-nav" />
           <Navbar.Collapse id="basic-navbar-nav">
             <Nav className="me-auto">
@@ -46,7 +47,7 @@ function App() {
       {/* Routes */}
       <Routes>
 
-
+        <Route path="/" element={<Navigate to="/leagues" replace />} />
         <Route path="/leagues" element={<LeagueListing baseURL={props.baseURL} />} />
         <Route path="/leagues/:leagueId" element={<FixtureListing baseURL={props.baseURL} />} />
         {/* <Route path="/leagues/:leagueId/fixtures/:fixtureId" element={<TeamListing  />} /> */}
